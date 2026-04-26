@@ -1,0 +1,319 @@
+plugins:
+  pod-top-containers:
+    shortCut: Shift-T
+    description: Pod top containers
+    scopes:
+      - po
+      - pods
+    command: sh
+    background: false
+    args:
+      - -c
+      - |
+        kubectl --context "$CONTEXT" -n "$NAMESPACE" top pod "$NAME" --containers 2>/tmp/k9s-pod-top.err || {
+          echo "No live metrics for pod $NAMESPACE/$NAME"
+          cat /tmp/k9s-pod-top.err
+          exit 0
+        }
+
+  pod-events:
+    shortCut: Shift-E
+    description: Pod events
+    scopes:
+      - po
+      - pods
+    command: sh
+    background: false
+    args:
+      - -c
+      - |
+        kubectl --context "$CONTEXT" -n "$NAMESPACE" get events \
+          --field-selector involvedObject.kind=Pod,involvedObject.name="$NAME" \
+          --sort-by=.lastTimestamp
+
+  pod-previous-logs:
+    shortCut: Ctrl-P
+    description: Previous logs
+    scopes:
+      - po
+      - pods
+    command: sh
+    background: false
+    args:
+      - -c
+      - |
+        kubectl --context "$CONTEXT" -n "$NAMESPACE" logs "$NAME" --previous --all-containers --tail=300 --timestamps 2>/tmp/k9s-previous-logs.err || {
+          echo "No previous logs for pod $NAMESPACE/$NAME"
+          cat /tmp/k9s-previous-logs.err
+          exit 0
+        }
+
+  resource-describe:
+    shortCut: Shift-D
+    description: Describe
+    scopes:
+      - all
+    command: sh
+    background: false
+    args:
+      - -c
+      - |
+        kubectl --context "$CONTEXT" ${NAMESPACE:+-n "$NAMESPACE"} describe "$RESOURCE_NAME" "$NAME"
+
+  resource-yaml-neat:
+    shortCut: Shift-Y
+    description: Clean YAML
+    scopes:
+      - all
+    command: sh
+    background: false
+    args:
+      - -c
+      - |
+        kubectl --context "$CONTEXT" ${NAMESPACE:+-n "$NAMESPACE"} get "$RESOURCE_NAME" "$NAME" -o yaml | yq 'del(.metadata.managedFields, .metadata.annotations."kubectl.kubernetes.io/last-applied-configuration", .status)'
+
+  secret-decode:
+    shortCut: Shift-S
+    description: Decode secret
+    scopes:
+      - secret
+      - secrets
+      - sec
+    command: sh
+    background: false
+    confirm: true
+    args:
+      - -c
+      - |
+        kubectl --context "$CONTEXT" -n "$NAMESPACE" get secret "$NAME" -o json | jq -r '.data // {} | to_entries[] | "\(.key)=\(.value | @base64d)"'
+
+  workload-restart:
+    shortCut: Shift-R
+    description: Rollout restart
+    scopes:
+      - deploy
+      - deployments
+      - statefulsets
+      - daemonsets
+    command: kubectl
+    background: true
+    confirm: true
+    dangerous: true
+    args:
+      - --context
+      - $CONTEXT
+      - -n
+      - $NAMESPACE
+      - rollout
+      - restart
+      - $RESOURCE_NAME/$NAME
+
+  workload-rollout-status:
+    shortCut: Shift-W
+    description: Rollout status
+    scopes:
+      - deploy
+      - deployments
+      - statefulsets
+      - daemonsets
+    command: kubectl
+    background: false
+    args:
+      - --context
+      - $CONTEXT
+      - -n
+      - $NAMESPACE
+      - rollout
+      - status
+      - $RESOURCE_NAME/$NAME
+
+  node-top:
+    shortCut: Shift-T
+    description: Node top
+    scopes:
+      - node
+      - nodes
+    command: sh
+    background: false
+    args:
+      - -c
+      - |
+        kubectl --context "$CONTEXT" top node "$NAME" 2>/tmp/k9s-node-top.err || {
+          echo "No live metrics for node $NAME"
+          cat /tmp/k9s-node-top.err
+          exit 0
+        }
+
+  node-pods:
+    shortCut: Shift-P
+    description: Pods on node
+    scopes:
+      - node
+      - nodes
+    command: kubectl
+    background: false
+    args:
+      - --context
+      - $CONTEXT
+      - get
+      - pods
+      - -A
+      - --field-selector
+      - spec.nodeName=$NAME
+      - -o
+      - wide
+
+  flux-reconcile-kustomization:
+    shortCut: Shift-R
+    description: Flux reconcile
+    scopes:
+      - kustomizations
+      - ks
+    command: flux
+    background: false
+    confirm: true
+    args:
+      - --context
+      - $CONTEXT
+      - reconcile
+      - kustomization
+      - $NAME
+      - -n
+      - $NAMESPACE
+      - --with-source
+
+  flux-reconcile-helmrelease:
+    shortCut: Shift-R
+    description: Flux reconcile
+    scopes:
+      - helmreleases
+      - hr
+    command: flux
+    background: false
+    confirm: true
+    args:
+      - --context
+      - $CONTEXT
+      - reconcile
+      - helmrelease
+      - $NAME
+      - -n
+      - $NAMESPACE
+      - --with-source
+
+  flux-suspend:
+    shortCut: Ctrl-S
+    override: true
+    description: Flux suspend
+    scopes:
+      - kustomizations
+      - helmreleases
+    command: sh
+    background: false
+    confirm: true
+    dangerous: true
+    args:
+      - -c
+      - |
+        case "$RESOURCE_NAME" in
+          *helmrelease*) flux --context "$CONTEXT" suspend helmrelease "$NAME" -n "$NAMESPACE" ;;
+          *) flux --context "$CONTEXT" suspend kustomization "$NAME" -n "$NAMESPACE" ;;
+        esac
+
+  flux-resume:
+    shortCut: Ctrl-U
+    description: Flux resume
+    scopes:
+      - kustomizations
+      - helmreleases
+    command: sh
+    background: false
+    confirm: true
+    args:
+      - -c
+      - |
+        case "$RESOURCE_NAME" in
+          *helmrelease*) flux --context "$CONTEXT" resume helmrelease "$NAME" -n "$NAMESPACE" ;;
+          *) flux --context "$CONTEXT" resume kustomization "$NAME" -n "$NAMESPACE" ;;
+        esac
+
+  helmrelease-values:
+    shortCut: Shift-V
+    description: HelmRelease values
+    scopes:
+      - helmreleases
+      - hr
+    command: sh
+    background: false
+    args:
+      - -c
+      - |
+        kubectl --context "$CONTEXT" -n "$NAMESPACE" get helmrelease "$NAME" -o yaml | yq '.spec.values // {}'
+
+  certificate-chain:
+    shortCut: Shift-C
+    description: Certificate secret
+    scopes:
+      - certificates
+    command: sh
+    background: false
+    args:
+      - -c
+      - |
+        kubectl --context "$CONTEXT" -n "$NAMESPACE" get certificate "$NAME" -o jsonpath='{.spec.secretName}' \
+          | xargs -r -I{} kubectl --context "$CONTEXT" -n "$NAMESPACE" get secret {} -o json \
+          | jq -r '.data."tls.crt" | @base64d'
+
+  cilium-endpoint-health:
+    shortCut: Shift-H
+    description: Cilium endpoint
+    scopes:
+      - ciliumendpoints
+      - cep
+    command: kubectl
+    background: false
+    args:
+      - --context
+      - $CONTEXT
+      - -n
+      - $NAMESPACE
+      - get
+      - ciliumendpoint
+      - $NAME
+      - -o
+      - yaml
+
+  cnpg-status:
+    shortCut: Shift-S
+    description: CNPG status
+    scopes:
+      - clusters
+    command: sh
+    background: false
+    args:
+      - -c
+      - |
+        kubectl --context "$CONTEXT" -n "$NAMESPACE" get clusters.postgresql.cnpg.io "$NAME" -o json | jq -r '
+          "phase=\(.status.phase // "unknown")",
+          "primary=\(.status.currentPrimary // "n/a")",
+          "instances=\(.status.instances // 0) ready=\(.status.readyInstances // 0)",
+          "image=\(.spec.imageName // "n/a")"
+        '
+
+  longhorn-volume-yaml:
+    shortCut: Shift-V
+    description: Longhorn volume
+    scopes:
+      - volumes
+    command: kubectl
+    background: false
+    args:
+      - --context
+      - $CONTEXT
+      - -n
+      - $NAMESPACE
+      - get
+      - volume.longhorn.io
+      - $NAME
+      - -o
+      - yaml

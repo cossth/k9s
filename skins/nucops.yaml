@@ -1,0 +1,86 @@
+k9s:
+  body:
+    fgColor: white
+    bgColor: default
+    logoColor: steelblue
+  info:
+    fgColor: lightskyblue
+    sectionColor: steelblue
+  frame:
+    border:
+      fgColor: gray
+      focusColor: lightskyblue
+    menu:
+      fgColor: white
+      keyColor: khaki
+      numKeyColor: orange
+    crumbs:
+      fgColor: white
+      bgColor: steelblue
+      activeColor: khaki
+    status:
+      newColor: lightskyblue
+      modifyColor: lightskyblue
+      addColor: steelblue
+      errorColor: indianred
+      highlightColor: orange
+      killColor: red
+      completedColor: gray
+    title:
+      fgColor: white
+      bgColor: default
+      highlightColor: lightskyblue
+      counterColor: khaki
+      filterColor: orange
+  views:
+    charts:
+      bgColor: default
+      dialBgColor: default
+      chartBgColor: default
+      defaultDialColors:
+        - lightskyblue
+        - orange
+      defaultChartColors:
+        - lightskyblue
+        - orange
+      resourceColors:
+        cpu:
+          - lightskyblue
+          - orange
+          - indianred
+        memory:
+          - lightskyblue
+          - khaki
+          - indianred
+    table:
+      fgColor: white
+      bgColor: default
+      cursorFgColor: black
+      cursorBgColor: khaki
+      markColor: orange
+      header:
+        fgColor: lightskyblue
+        bgColor: default
+        sorterColor: orange
+  dialog:
+    fgColor: white
+    bgColor: default
+    buttonFgColor: black
+    buttonBgColor: khaki
+    buttonFocusFgColor: black
+    buttonFocusBgColor: orange
+    labelFgColor: lightskyblue
+    fieldFgColor: white
+  prompt:
+    fgColor: white
+    bgColor: default
+    suggestColor: khaki
+    border:
+      command: lightskyblue
+      default: gray
+  help:
+    fgColor: white
+    bgColor: default
+    keyColor: khaki
+    numKeyColor: orange
+    sectionColor: lightskyblue

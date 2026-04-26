@@ -1,0 +1,57 @@
+hotKeys:
+  shift-0:
+    shortCut: Shift-0
+    description: Pods
+    command: pods
+  shift-1:
+    shortCut: Shift-1
+    description: NonReady Kustomizations
+    command: ks /!True
+  shift-2:
+    shortCut: Shift-2
+    description: NonReady HelmReleases
+    command: hr /!True
+  shift-3:
+    shortCut: Shift-3
+    description: Pods
+    command: pods all
+  shift-4:
+    shortCut: Shift-4
+    description: Services
+    command: svc
+  shift-5:
+    shortCut: Shift-5
+    description: Ingresses
+    command: ing
+  shift-6:
+    shortCut: Shift-6
+    description: PersistentVolumes
+    command: pv
+  shift-7:
+    shortCut: Shift-7
+    description: PersistentVolumeClaims
+    command: pvc
+  shift-8:
+    shortCut: Shift-8
+    description: Longhorn Volumes
+    command: lhv
+  shift-9:
+    shortCut: Shift-9
+    description: CNPG Clusters
+    command: cnpg
+  shift-l:
+    shortCut: Shift-L
+    description: Longhorn Volumes
+    command: lhv
+  shift-c:
+    shortCut: Shift-C
+    description: Certificates
+    command: cert
+  shift-g:
+    shortCut: Shift-G
+    description: HTTPRoutes
+    command: httpr
+  shift-z:
+    shortCut: Shift-Z
+    description: Broken Pods
+    command: pods /Error|CrashLoopBackOff|ImagePullBackOff|ErrImagePull|CreateContainerConfigError|CreateContainerError|Pending|Evicted|OOMKilled|Terminating

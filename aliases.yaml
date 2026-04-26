@@ -1,9 +1,53 @@
 aliases:
+  po: v1/pods
+  fluxp: pods flux-system
+  netp: pods networking
+  obsp: pods observability
+  lhp: pods longhorn-system
   dp: deployments
+  deploy: apps/v1/deployments
+  ds: apps/v1/daemonsets
+  sts: apps/v1/statefulsets
+  rs: apps/v1/replicasets
+  cj: batch/v1/cronjobs
   sec: v1/secrets
+  cm: v1/configmaps
+  svc: v1/services
+  ing: networking.k8s.io/v1/ingresses
+  gw: gateway.networking.k8s.io/v1/gateways
+  httpr: gateway.networking.k8s.io/v1/httproutes
   jo: jobs
   cr: clusterroles
   crb: clusterrolebindings
   ro: roles
   rb: rolebindings
   np: networkpolicies
+  pv: v1/persistentvolumes
+  pvc: v1/persistentvolumeclaims
+  sc: storage.k8s.io/v1/storageclasses
+  hr: helm.toolkit.fluxcd.io/v2/helmreleases
+  ks: kustomize.toolkit.fluxcd.io/v1/kustomizations
+  gitrepo: source.toolkit.fluxcd.io/v1/gitrepositories
+  helmrepo: source.toolkit.fluxcd.io/v1/helmrepositories
+  ocirepo: source.toolkit.fluxcd.io/v1/ocirepositories
+  cert: cert-manager.io/v1/certificates
+  issuer: cert-manager.io/v1/issuers
+  cissuer: cert-manager.io/v1/clusterissuers
+  ce: cilium.io/v2/ciliumendpoints
+  cnp: cilium.io/v2/ciliumnetworkpolicies
+  cwnp: cilium.io/v2/ciliumclusterwidenetworkpolicies
+  lhv: longhorn.io/v1beta2/volumes
+  lhb: longhorn.io/v1beta2/backups
+  lhrj: longhorn.io/v1beta2/recurringjobs
+  cnpg: postgresql.cnpg.io/v1/clusters
+  cnpool: postgresql.cnpg.io/v1/poolers
+  smon: monitoring.coreos.com/v1/servicemonitors
+  pmon: monitoring.coreos.com/v1/podmonitors
+  promrule: monitoring.coreos.com/v1/prometheusrules
+  cpol: kyverno.io/v1/clusterpolicies
+  pol: kyverno.io/v1/policies
+  polr: wgpolicyk8s.io/v1alpha2/policyreports
+  cpolr: wgpolicyk8s.io/v1alpha2/clusterpolicyreports
+  ss: bitnami.com/v1alpha1/sealedsecrets
+  ir: traefik.io/v1alpha1/ingressroutes
+  mw: traefik.io/v1alpha1/middlewares

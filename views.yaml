@@ -3,11 +3,15 @@ views:
     columns:
       - NAME
       - STATUS
-      - ROLES
+      - CP:.metadata.labels.node-role\.kubernetes\.io/control-plane
+      - INTEL-GPU:.metadata.labels.intel\.feature\.node\.kubernetes\.io/gpu
       - VERSION
       - CPU
       - MEM
       - GPU:.status.allocatable.gpu\.intel\.com/i915
+      - NPU:.status.allocatable.npu\.intel\.com/npu
+      - PODS:.status.allocatable.pods
+      - INTERNAL-IP:.status.addresses[?(@.type=="InternalIP")].address
       - AGE
   v1/pods:
     columns:
@@ -20,4 +24,122 @@ views:
       - MEM
       - IP
       - NODE
+      - APP:.metadata.labels.app\.kubernetes\.io/name
+      - AGE
+  apps/v1/deployments:
+    columns:
+      - NAMESPACE
+      - NAME
+      - READY
+      - UP-TO-DATE
+      - AVAILABLE
+      - IMAGE:.spec.template.spec.containers[*].image
+      - AGE
+  apps/v1/statefulsets:
+    columns:
+      - NAMESPACE
+      - NAME
+      - READY
+      - SERVICE
+      - STORAGE:.spec.volumeClaimTemplates[*].spec.resources.requests.storage
+      - IMAGE:.spec.template.spec.containers[*].image
+      - AGE
+  apps/v1/daemonsets:
+    columns:
+      - NAMESPACE
+      - NAME
+      - DESIRED
+      - CURRENT
+      - READY
+      - AVAILABLE
+      - IMAGE:.spec.template.spec.containers[*].image
+      - AGE
+  v1/services:
+    columns:
+      - NAMESPACE
+      - NAME
+      - TYPE
+      - CLUSTER-IP
+      - EXTERNAL-IP
+      - PORTS
+      - APP:.metadata.labels.app\.kubernetes\.io/name
+      - AGE
+  networking.k8s.io/v1/ingresses:
+    columns:
+      - NAMESPACE
+      - NAME
+      - CLASS:.spec.ingressClassName
+      - HOSTS
+      - ADDRESS
+      - PORTS
+      - AGE
+  gateway.networking.k8s.io/v1/httproutes:
+    columns:
+      - NAMESPACE
+      - NAME
+      - HOSTNAMES:.spec.hostnames
+      - PARENTS:.spec.parentRefs[*].name
+      - BACKENDS:.spec.rules[*].backendRefs[*].name
+      - AGE
+  helm.toolkit.fluxcd.io/v2/helmreleases:
+    columns:
+      - NAMESPACE
+      - NAME
+      - READY:.status.conditions[?(@.type=="Ready")].status
+      - REVISION:.status.history[0].chartVersion
+      - CHART:.spec.chart.spec.chart
+      - SOURCE:.spec.chart.spec.sourceRef.name
+      - AGE
+  kustomize.toolkit.fluxcd.io/v1/kustomizations:
+    columns:
+      - NAMESPACE
+      - NAME
+      - READY:.status.conditions[?(@.type=="Ready")].status
+      - REVISION:.status.lastAppliedRevision
+      - PATH:.spec.path
+      - AGE
+  source.toolkit.fluxcd.io/v1/gitrepositories:
+    columns:
+      - NAMESPACE
+      - NAME
+      - READY:.status.conditions[?(@.type=="Ready")].status
+      - URL:.spec.url
+      - REVISION:.status.artifact.revision
+      - AGE
+  cert-manager.io/v1/certificates:
+    columns:
+      - NAMESPACE
+      - NAME
+      - READY:.status.conditions[?(@.type=="Ready")].status
+      - SECRET:.spec.secretName
+      - ISSUER:.spec.issuerRef.name
+      - EXPIRES:.status.notAfter
+      - AGE
+  cilium.io/v2/ciliumendpoints:
+    columns:
+      - NAMESPACE
+      - NAME
+      - STATE:.status.state
+      - IDENTITY:.status.identity.id
+      - IPV4:.status.networking.addressing[0].ipv4
+      - NODE:.status.networking.node
+      - AGE
+  longhorn.io/v1beta2/volumes:
+    columns:
+      - NAMESPACE
+      - NAME
+      - STATE:.status.state
+      - ROBUSTNESS:.status.robustness
+      - SIZE:.spec.size
+      - PV:.status.kubernetesStatus.pvName
+      - NODE:.status.currentNodeID
+      - AGE
+  postgresql.cnpg.io/v1/clusters:
+    columns:
+      - NAMESPACE
+      - NAME
+      - PHASE:.status.phase
+      - INSTANCES:.status.instances
+      - READY:.status.readyInstances
+      - PRIMARY:.status.currentPrimary
       - AGE

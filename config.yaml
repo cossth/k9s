@@ -1,10 +1,10 @@
 k9s:
-  liveViewAutoRefresh: false
+  liveViewAutoRefresh: true
   gpuVendors: {}
   screenDumpDir: /home/shubham/.local/state/k9s/screen-dumps
   refreshRate: 2
-  apiServerTimeout: 2m0s
-  maxConnRetry: 5
+  apiServerTimeout: 45s
+  maxConnRetry: 12
   readOnly: false
   noExitOnCtrlC: false
   portForwardAddress: localhost
@@ -19,32 +19,39 @@ k9s:
     invert: false
     defaultsToFullScreen: true
     useFullGVRTitle: false
+    skin: nucops
   skipLatestRevCheck: true
   disablePodCounting: false
   shellPod:
-    image: busybox:1.37.0
-    namespace: default
+    image: nicolaka/netshoot:latest
+    namespace: tools
     limits:
-      cpu: 100m
-      memory: 100Mi
+      cpu: 250m
+      memory: 256Mi
+    tty: true
   imageScans:
     enable: false
     exclusions:
-      namespaces: []
+      namespaces:
+        - kube-system
+        - kube-public
+        - kube-node-lease
+        - longhorn-system
+        - flux-system
       labels: {}
   logger:
-    tail: 100
-    buffer: 5000
+    tail: 300
+    buffer: 20000
     sinceSeconds: -1
     textWrap: false
     disableAutoscroll: false
     columnLock: false
-    showTime: false
+    showTime: true
   thresholds:
     cpu:
-      critical: 90
-      warn: 70
+      critical: 85
+      warn: 65
     memory:
-      critical: 90
+      critical: 85
       warn: 70
-  defaultView: ""
+  defaultView: pods all
