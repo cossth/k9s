@@ -1,8 +1,8 @@
 hotKeys:
   shift-0:
     shortCut: Shift-0
-    description: Pods
-    command: pods
+    description: Nodes
+    command: nodes
   shift-1:
     shortCut: Shift-1
     description: NonReady Kustomizations

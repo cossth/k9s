@@ -92,12 +92,13 @@ views:
       - AGE
   kustomize.toolkit.fluxcd.io/v1/kustomizations:
     columns:
-      - NAMESPACE
       - NAME
       - READY:.status.conditions[?(@.type=="Ready")].status
-      - REVISION:.status.lastAppliedRevision
-      - PATH:.spec.path
       - AGE
+      - REVISION:.status.lastAppliedRevision
+      - STATUS
+      # - PATH:.spec.path
+      - NAMESPACE
   source.toolkit.fluxcd.io/v1/gitrepositories:
     columns:
       - NAMESPACE
